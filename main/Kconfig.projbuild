@@ -1,0 +1,56 @@
+menu "ESP32-S3 HUB75E FFT Spectrum Configuration"
+
+    config FFT_AUDIO_SAMPLE_RATE
+        int "Audio sample rate (Hz)"
+        range 8000 96000
+        default 44100
+
+    config FFT_SIZE
+        int "FFT size (power of two)"
+        range 64 4096
+        default 1024
+
+    config FFT_NUM_BINS
+        int "Number of spectrum bars"
+        range 4 64
+        default 16
+
+    config FFT_SMOOTHING
+        int "Spectrum smoothing factor (0-99)"
+        range 0 99
+        default 70
+        help
+            Higher value = smoother, slower response. 0 = no smoothing.
+
+    config FFT_DISPLAY_FPS
+        int "Display refresh rate (fps)"
+        range 10 60
+        default 30
+
+    menu "GPIO Pins (INMP441 microphone)"
+
+        config FFT_MIC_BCLK_GPIO
+            int "Microphone I2S BCLK GPIO"
+            range 0 48
+            default 10
+
+        config FFT_MIC_WS_GPIO
+            int "Microphone I2S WS/LRC GPIO"
+            range 0 48
+            default 11
+
+        config FFT_MIC_DIN_GPIO
+            int "Microphone I2S DIN GPIO"
+            range 0 48
+            default 3
+
+        config FFT_MIC_SLOT_RIGHT
+            bool "Microphone outputs on right I2S slot (L/R=3.3V)"
+            default y
+            help
+                INMP441 L/R pin: 3.3V = right slot, GND = left slot.
+                Disable this if L/R is connected to GND.
+
+    endmenu
+
+endmenu
